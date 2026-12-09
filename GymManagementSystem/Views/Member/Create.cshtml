@@ -1,0 +1,107 @@
+﻿
+@model GymManagementSystem.ViewModel.Members.CreateMemberViewModel
+
+@{
+    ViewData["Title"] = "Create Member";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Create Member</h1>
+        <p class="page-sub">Register a new gym member.</p>
+    </div>
+</div>
+
+<form asp-controller="Member"
+      asp-action="Create"
+      method="post"
+      class="card-r form-card">
+
+    <div class="form-section">
+        <div class="form-grid">
+
+            <div class="field">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="input-r" />
+                <span asp-validation-for="Name"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="input-r" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" class="input-r" />
+                <span asp-validation-for="Phone"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="DateOfBirth"></label>
+                <input asp-for="DateOfBirth"
+                       type="date"
+                       class="input-r" />
+                <span asp-validation-for="DateOfBirth"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Gender"></label>
+
+                <select asp-for="Gender"
+                        asp-items="Html.GetEnumSelectList<GymManagementSystem.Enums.Gender>()"
+                        class="input-r">
+                    <option value="">Select Gender</option>
+                </select>
+
+                <span asp-validation-for="Gender"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="BuildingNumber"></label>
+                <input asp-for="BuildingNumber"
+                       type="number"
+                       class="input-r" />
+                <span asp-validation-for="BuildingNumber"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="City"></label>
+                <input asp-for="City" class="input-r" />
+                <span asp-validation-for="City"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Street"></label>
+                <input asp-for="Street" class="input-r" />
+                <span asp-validation-for="Street"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="form-actions">
+
+        <a asp-action="Index"
+           class="btn-r btn-ghost-r">
+            Cancel
+        </a>
+
+        <button type="submit"
+                class="btn-r btn-primary-r">
+            <i class="bi bi-person-plus"></i>
+            Create Member
+        </button>
+
+    </div>
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+</form>
+
+@section JSValidation {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

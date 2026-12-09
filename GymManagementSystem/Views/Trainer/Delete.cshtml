@@ -1,0 +1,54 @@
+﻿
+@model GymManagementSystem.Views.Trainer.TrainerDetailsViewModel
+
+@{
+    ViewData["Title"] = "Delete trainer";
+}
+
+<div class="card-r confirm-card">
+
+    <div class="confirm-icon">
+        <i class="bi bi-trash3"></i>
+    </div>
+
+    <h2>Delete this trainer?</h2>
+
+    <p>
+        The trainer's profile and information will be permanently removed.
+        This can't be undone.
+    </p>
+
+    <div class="confirm-summary">
+        <img class="avatar" src="~/images/default-avatar.png" />
+
+        <div>
+            <div class="fw-800">@Model.Name</div>
+            <div class="muted" style="font-size:13.5px">
+                @Model.Email · @Model.Phone
+            </div>
+        </div>
+    </div>
+
+    <form asp-controller="Trainer"
+          asp-action="DeleteConfirmed"
+          asp-route-id="@Model.Id"
+          method="post"
+          class="confirm-actions">
+
+        @Html.AntiForgeryToken()
+
+        <a class="btn-r btn-outline-r"
+           asp-controller="Trainer"
+           asp-action="Details"
+           asp-route-id="@Model.Id">
+            Keep trainer
+        </a>
+
+        <button type="submit" class="btn-r btn-danger-r">
+            <i class="bi bi-trash3"></i>
+            Delete
+        </button>
+
+    </form>
+
+</div>
